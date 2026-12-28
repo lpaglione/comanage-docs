@@ -55,6 +55,15 @@ configuration from a test environment to production without rebuilding
 it by hand. Cloning is experimental in v5.2.0 and may change in future
 releases. See :ref:`ops-record-management`.
 
+**Pass Through Provisioning** *(experimental)*
+
+When credentials change in an Authenticator — for example, when a person
+sets or updates their password — a Provisioner can now receive the raw
+credential value at the moment of the change and push it downstream
+immediately, without it being stored in Registry. This allows Registry to
+act as the point of credential management for systems like Kerberos KDCs
+without Registry itself becoming a credential store.
+
 **SQL Assigner Job Plugin**
 
 A new Job Plugin is available for deployments that assign identifiers by
@@ -85,19 +94,10 @@ See :ref:`lifecycle-terms-and-conditions`.
 Registry can now manage credentials directly. The **Password Authenticator**
 stores hashed passwords for CO Persons, supporting multiple encoding formats
 and integration with the Kerberos Provisioner via Pass Through Provisioning
-(see below). The **SSH Key Authenticator** collects and stores public SSH
+(see above). The **SSH Key Authenticator** collects and stores public SSH
 keys, ready for provisioning to research computing resources. Both
 authenticators are available as plugins that must be activated before use.
 See :ref:`ec-authenticators`.
-
-**Pass Through Provisioning**
-
-When credentials change in an Authenticator — for example, when a person
-sets or updates their password — a Provisioner can now receive the raw
-credential value at the moment of the change and push it downstream
-immediately, without it being stored in Registry. This allows Registry to
-act as the point of credential management for systems like Kerberos KDCs
-without Registry itself becoming a credential store.
 
 **Kerberos Provisioner**
 
@@ -180,14 +180,14 @@ refreshed. See :ref:`extend-plugins`.
 3. Interface and Usability Improvements
 -----------------------------------------
 
-**Jobs can now be managed through the Registry interface**
+**More Jobs in the Registry interface**
 
 In v4, all job management required logging into the server console or
-updating container configuration. In v5.2.0, CO Administrators can queue,
-monitor, and cancel Jobs entirely through the Registry web interface —
-including filtering the Job list by status and type. This was one of the
-most frequently requested capabilities from the v4 community. See
-:ref:`ops-jobs`.
+updating container configuration. In v5, CO Administrators can queue,
+monitor, and cancel Jobs through the Registry web interface, and more Job
+types have been added as v5 has evolved. This release adds the Deletion and
+Nester Job Plugins (see above), and the Job list can now be filtered by
+status and type. See :ref:`ops-jobs`.
 
 **Dark mode and accessibility**
 

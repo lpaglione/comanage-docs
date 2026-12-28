@@ -23,7 +23,7 @@ The guide is written in reStructuredText, built with [Sphinx](https://www.sphinx
 
 ### Images submodule
 
-Images live in a separate repository, [InCommon-Training/comanage-files](https://github.internet2.edu/InCommon-Training/comanage-files), included here as a submodule at `registry/comanage-files`. It's public, so no credentials are needed to clone it. Read the Docs pulls it in automatically (`submodules: include: all`).
+Images live in a separate repository, [internet2-comanage/training-files](https://github.com/internet2-comanage/training-files), included here as a submodule at `registry/comanage-files`. It's public, so no credentials are needed to clone it. Read the Docs pulls it in automatically (`submodules: include: all`).
 
 ## Building locally
 
@@ -48,7 +48,7 @@ sphinx-build -b html registry _build/html
 
 Then open `_build/html/index.html` in a browser. `_build/` is ignored by Git.
 
-To update the images to the latest from the comanage-files repo:
+To update the images to the latest from the training-files repo:
 
 ```bash
 git submodule update --remote registry/comanage-files
