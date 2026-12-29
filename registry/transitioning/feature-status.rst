@@ -17,12 +17,12 @@ are not listed here.
 .. note::
 
    Status data is sourced from the `COmanage Project's feature equivalency
-   tracker <https://docs.google.com/spreadsheets/d/1ZptfWonz7tvcg9y3pGWHUid-TFJlMKFvl32Et1dpubM/edit?gid=1518583801#gid=1518583801&fvid=1089383874>`_, last updated November 2026. Items marked with a ✓ in the
+   tracker <https://docs.google.com/spreadsheets/d/1ZptfWonz7tvcg9y3pGWHUid-TFJlMKFvl32Et1dpubM/edit?gid=1518583801#gid=1518583801&fvid=1089383874>`_, last updated December 2026. Items marked with a ✓ in the
    Completed in column reached feature equivalency in that release. Planned
    release targets are subject to change based on community priorities and
    funding.
 
-.. REVIEW: rows below were updated from the 2026-11 tracker export. Rows
+.. REVIEW: rows below were updated from the 2026-12 tracker export. Rows
    still marked REVIEW have a v5.3.0 target in the tracker but a maturity
    below Feature Equivalent; confirm how to show them.
 
@@ -71,11 +71,11 @@ are not listed here.
      - v5.2.0 ✓
      -
    * - Person Roles
-     - 3 — Functional
+     - 4 — Feature Equivalent
      -
-     - v5.6.0
+     - v5.4.0
    * - External Identity Records
-     - 3 — Functional
+     - 4 — Feature Equivalent
      -
      - v5.4.0
    * - External Identity Sources
