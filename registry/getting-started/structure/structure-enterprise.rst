@@ -47,14 +47,17 @@ Ingredients
 - Completed: :ref:`gs-module-2`, so that Ruth Spence (or another person) is in
   your CO. If you skipped Module 2, add a person by hand under
   **People > My Population > Add a New Person**.
+- The workshop kit running, and you signed in as the administrator (see
+  :ref:`gs-before-you-begin`)
 - No plugins to activate
 
 .. note::
 
    **Coming from v4?** The v4 version of this exercise also used CO
-   Departments and CO Organizations. They're planned for v5 but aren't
-   available in 5.2.0 yet, so this lesson uses COUs and groups. It can be
-   extended when they arrive.
+   Departments and CO Organizations. They returned in v5.3.0 as
+   **Departments** and **Organizations** (see
+   :ref:`transitioning-whats-new-5.3.0`). This lesson uses v5.2.0, so it
+   models the university with COUs and groups instead.
 
 Steps at a glance
 -----------------
@@ -343,7 +346,8 @@ her **Groups** tab.
 She has left ``CO:COU:Faculty/Staff:members:active`` but is still in
 ``CO:COU:Faculty/Staff:members:all``: she still *has* a Faculty/Staff role,
 just not an active one. With no active role left, Ruth herself now shows as
-**Expired**.
+**Expired**, and she has left ``CO:members:active``, the group for everyone
+who is active anywhere in Redcurrant.
 
 .. figure:: /comanage-files/registry_v5.2/orgStructure/Ruth_Spence_Group_Memberships_Expired.png
    :alt: Ruth Spence's Groups tab with her status shown as Expired: she is in CO:members:all and CO:COU:Faculty/Staff:members:all only
