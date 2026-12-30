@@ -121,7 +121,7 @@ Roles can be created:
   collected during the flow or assigned by configuration. See
   :ref:`lifecycle-enrollment-flows`.
 
-- **Via a Pipeline** — when an Organizational Identity Source creates or
+- **Via a Pipeline** — when an External Identity Source creates or
   updates a person's External Identity, a Pipeline can create or update a
   corresponding Role. See :ref:`ec-pipelines`.
 

@@ -45,7 +45,7 @@ Registry uses a layered model to represent a person and their relationships.
    *manages* that data.
 
 These three layers work together: External Identities (typically created by
-Organizational Identity Sources and Pipelines) feed data into Person records,
+External Identity Sources and Pipelines) feed data into Person records,
 which carry the attributes that drive downstream provisioning.
 
 .. note::
@@ -89,8 +89,8 @@ People can enter Registry through any of three paths:
    :ref:`lifecycle-enrollment-flows`.
 
 **Pipelines**
-   An Organizational Identity Source (such as an HR feed or LDAP directory)
-   creates or updates an Org Identity, and a Pipeline either links it to an
+   An External Identity Source (such as an HR feed or LDAP directory)
+   creates or updates an External Identity, and a Pipeline either links it to an
    existing Person or creates a new Person record. See :ref:`ec-pipelines`.
 
 **Manual creation**

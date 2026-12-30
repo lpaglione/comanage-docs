@@ -85,14 +85,14 @@ in Registry v5.2.0.
 CO Administrators can define Terms and Conditions documents that must be
 agreed to before a person gains access to CO resources. Agreement can be
 required as a step in an Enrollment Flow, or applied directly to existing
-CO Persons. Registry tracks agreement history, and administrators can agree
+People. Registry tracks agreement history, and administrators can agree
 to a Terms and Conditions document on behalf of a person when needed.
 See :ref:`lifecycle-terms-and-conditions`.
 
 **Authenticators: Password and SSH Key**
 
 Registry can now manage credentials directly. The **Password Authenticator**
-stores hashed passwords for CO Persons, supporting multiple encoding formats
+stores hashed passwords for People, supporting multiple encoding formats
 and integration with the Kerberos Provisioner via Pass Through Provisioning
 (see above). The **SSH Key Authenticator** collects and stores public SSH
 keys, ready for provisioning to research computing resources. Both
@@ -202,8 +202,8 @@ high-contrast display settings.
 
 Significant updates to the Transmogrification tooling make migration from
 Registry v4 to v5 more capable and reliable. The Transmogrify Plugin
-handles migration of Org Identities and Group membership in addition to
-CO Person records, and alignment with v5 group rules (including Group
+handles migration of External Identities (Org Identities in v4) and Group
+membership in addition to Person records, and alignment with v5 group rules (including Group
 Hierarchy) has been improved. See :ref:`transitioning-transmogrification`.
 
 4. Looking Ahead

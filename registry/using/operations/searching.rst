@@ -40,7 +40,7 @@ Otherwise, results are returned **grouped by object type** — a significant
 improvement over earlier versions that makes it easier to identify what kind
 of record matched and act on it accordingly.
 
-Any CO Person may perform a Global Search within their CO. Results are
+Any Person in a CO may perform a Global Search within that CO. Results are
 limited to records the searcher has permission to see.
 
 .. TODO: Add screenshots showing Global Search results grouped by object type.

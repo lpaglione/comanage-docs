@@ -441,17 +441,13 @@ are not listed here.
 ----------------------------
 
 Registry v4 will not receive new features; only critical security issues may
-be considered for correction. The COmanage Project plans to announce a firm
-v4 end-of-life date in late 2026, once v5 has reached feature equivalency
-for most deployers.
+be considered for correction.
 
 Key milestones:
 
 - **December 2025** — v4 EOL announced; no new features; critical fixes only
 - **2026** — Development continues toward feature parity (new v5 features
   generally deferred in favor of equivalency work)
-- **Late 2026** — Expected announcement of v4 end-of-life date and final
-  transmogrification support window
 
 For the latest information, subscribe to the
 `COmanage Project calendar <https://www.addevent.com/calendar/Nr648428>`_
