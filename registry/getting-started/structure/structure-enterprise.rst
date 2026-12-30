@@ -1,4 +1,5 @@
-.. DRAFT (Oct 2026): Lesson 3. Unpublished (listed in UNVERIFIED in conf.py).
+.. Lesson 3. Published on the Module 3 page and the Enterprise path (Dec 30,
+   2026), after Laura's walk-through on 5.2.0.
    Procedure follows the workshop deck's Section 3 and the kit's instructor
    guide ("Organisational structure"), both tested on 5.2.0. Uses "special
    groups" (decided Oct 24); the Features pages still say "System Groups".
@@ -36,7 +37,7 @@ What you'll learn
 - How **COUs** (Collaborative Organizational Units) divide a CO, and what
   Registry creates for each one. See :ref:`struct-cous`.
 - How a **Person Role** ties someone to a COU, and how a role's status drives
-  their group memberships. See :ref:`using-people`.
+  their group memberships. See :ref:`people-person-roles`.
 - The difference between **special groups**, which Registry creates and
   maintains, and **standard groups**, which you create, and how **nesting**
   connects them. See :ref:`org-groups`.
@@ -47,14 +48,9 @@ Ingredients
 - Completed: :ref:`gs-module-2`, so that Ruth Spence (or another person) is in
   your CO. If you skipped Module 2, add a person by hand under
   **People > My Population > Add a New Person**.
+- The workshop kit running, and you signed in as the administrator (see
+  :ref:`gs-before-you-begin`)
 - No plugins to activate
-
-.. note::
-
-   **Coming from v4?** The v4 version of this exercise also used CO
-   Departments and CO Organizations. They're planned for v5 but aren't
-   available in 5.2.0 yet, so this lesson uses COUs and groups. It can be
-   extended when they arrive.
 
 Steps at a glance
 -----------------
@@ -113,8 +109,8 @@ do if something looks different.
 
 .. _gs-struct-step-blocks:
 
-1. The four building blocks
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Prepare: The four building blocks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -130,15 +126,19 @@ do if something looks different.
      - Ties a Person to a COU, with an affiliation, a title and a status. One
        Person can hold several roles.
    * - **Special groups**
-     - Groups Registry creates and keeps up to date, such as
+     - Groups that Registry creates and keeps up to date, such as
        ``CO:COU:Retirees:members:active``. Their names start with ``CO:``.
    * - **Standard groups**
-     - Groups you create, for example for access to a service. Their members
+     - Groups that you create, for example for access to a service. Their members
        can come from other groups through **nesting**.
 
-The idea that ties them together: **roles drive membership.** Change a
-role's status and the special groups follow, and through nesting, so do the
-standard groups you've built on them. That's what downstream services see.
+The first three work together: **roles drive membership.** Someone's role in
+a COU, and that role's status, decide which of the COU's members groups
+they're in. Change the role, and Registry updates the groups.
+
+Standard groups stand alone. They have no connection to COUs or roles unless
+you make one. In this lesson you do that by nesting a special group inside a
+standard group.
 
 .. _gs-struct-step-cous:
 
@@ -163,14 +163,19 @@ COU**. Fill in the Name and Description and save. Repeat for each COU.
    * - ``Students``
      - Active students
 
-Leave **Parent** empty.
+.. dropdown:: Seeing a Parent field?
+   :icon: question
 
-.. dropdown:: Why these settings?
+   Once you have at least one COU, the form also shows a **Parent** field. It
+   places the new COU inside another one, the way a department sits inside a
+   college. Redcurrant's four COUs are all at the same level, so leave it
+   blank.
+
+.. dropdown:: Why add descriptions?
    :icon: info
 
-   With Parent empty, all four COUs sit directly under the CO. Descriptions
-   are optional, but they appear in the COUs list and help others tell the
-   units apart.
+   They're optional, but they appear in the COUs list and help others tell
+   the units apart.
 
 .. figure:: /comanage-files/registry_v5.2/orgStructure/COUs_Saved.png
    :alt: The COUs list in Redcurrant University: Alumni, Faculty/Staff, Retirees and Students, each with its description
@@ -179,7 +184,8 @@ Leave **Parent** empty.
    The four COUs.
 
 **See what Registry created.** Open **Structure > Groups**. For each COU,
-Registry has added a set of special groups, for example:
+Registry has added a set of special groups. For example, for the Retirees COU
+there are:
 
 - ``CO:COU:Retirees:admins`` and ``CO:COU:Retirees:approvers``
 - ``CO:COU:Retirees:members:active``
@@ -193,28 +199,32 @@ from people's roles.
 
    - ``admins`` and ``approvers``: the people who administer this COU, and
      who approve its enrollments
-   - ``members:active``: everyone with an **active** role in the COU
-   - ``members:all``: everyone with **any** role in the COU, active or not
-     (except archived)
+   - ``members:active``: everyone who has a role in the COU with a status of
+     **Active** or **Grace Period**
+   - ``members:all``: everyone who has a role in the COU with any status
+     except **Archived**
 
-   Registry also creates owners groups.
-
-.. SCREENSHOT: the Groups list in Redcurrant University after adding the COUs
-   (Groups.png in comanage-files shows the Discovery TNG CO).
+   You'll also see **owners** groups in the list. Registry uses them behind
+   the scenes to keep track of who can manage each group. You don't need them
+   in this lesson.
 
 .. admonition:: Learn more
    :class: seealso
 
-   User guide: :ref:`struct-cous` · :ref:`org-groups`
+   In the user guide:
+
+   - :ref:`struct-cous`
+   - :ref:`org-groups`
 
 .. _gs-struct-step-nest:
 
 3. Create a standard group, and nest the active retirees into it
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Redcurrant lets every active retiree use the university wiki. Rather than
-adding retirees to the wiki group one by one, you'll make the Retirees
-members group a member of it.
+Redcurrant uses a standard group to manage access to the university wiki:
+the people in the group are the people who can use the wiki. Every active
+retiree is allowed to use it. Rather than adding retirees to the group one by
+one, you'll nest the Retirees COU's active members group inside it.
 
 **Create the group**
 
@@ -240,6 +250,13 @@ Open **Structure > Groups** and select **Add a New Group**.
      ``CO:``, which is kept for special groups.
    - **Description** shows in lists and on people's records.
    - **Status: Active** means the group is in use.
+
+.. figure:: /comanage-files/registry_v5.2/orgStructure/Groups.png
+   :alt: The Groups list in Redcurrant University, with Access-wiki at the top, followed by special groups that Registry created, such as CO:admins and CO:COU:Alumni:members:active
+   :width: 100%
+
+   Access-wiki, the standard group you added, above the special groups that
+   Registry created.
 
 **Nest the retirees into it**
 
@@ -274,7 +291,9 @@ Open **Structure > Groups** and select **Add a New Group**.
 .. admonition:: Learn more
    :class: seealso
 
-   User guide: :ref:`org-groups` (Group Nestings)
+   In the user guide:
+
+   - :ref:`org-groups` (see the Group Nestings section)
 
 .. _gs-struct-step-role:
 
@@ -314,6 +333,7 @@ Give her one by hand.
    - **Affiliation** is the kind of relationship. The list comes from your
      CO's affiliation types.
    - **Status: Active** puts her in the COU's ``members:active`` group.
+     **Grace Period** would too. Any other status keeps her out of it.
    - **Title** is her job title in this role.
    - **Department** is free text, for information.
 
@@ -326,10 +346,21 @@ Give her one by hand.
 Open her **Groups** tab. She's now in ``CO:COU:Faculty/Staff:members:active``
 and ``CO:COU:Faculty/Staff:members:all``, with no one adding her to either.
 
+.. dropdown:: Is it the "Member" affiliation that puts her in the members groups?
+   :icon: question
+
+   No, although the names make it look that way. The role's **COU** and
+   **Status** decide which members groups she's in. Affiliation has no effect
+   on them: with Faculty or Staff selected instead, she'd be in the same
+   groups.
+
 .. admonition:: Learn more
    :class: seealso
 
-   User guide: :ref:`using-people` (Person Roles)
+   In the user guide:
+
+   - :ref:`people-person-roles`
+   - :ref:`lifecycle-status-and-validity`
 
 .. _gs-struct-step-retire:
 
@@ -338,12 +369,17 @@ and ``CO:COU:Faculty/Staff:members:all``, with no one adding her to either.
 
 **First, end her Faculty/Staff role.** On Ruth's **Person Roles** tab, open
 the Faculty/Staff role, set **Status** to **Expired**, and save. Then look at
-her **Groups** tab.
+these tabs on her person record:
 
-She has left ``CO:COU:Faculty/Staff:members:active`` but is still in
-``CO:COU:Faculty/Staff:members:all``: she still *has* a Faculty/Staff role,
-just not an active one. With no active role left, Ruth herself now shows as
-**Expired**.
+- **Properties:** the status of her person record is now **Expired**, because
+  she has no active role left.
+- **Groups:** she has left two groups. One is
+  ``CO:COU:Faculty/Staff:members:active``. The other is
+  ``CO:members:active``, the group for everyone whose person record is active
+  in Redcurrant.
+
+She's still in ``CO:COU:Faculty/Staff:members:all``. She still *has* a
+Faculty/Staff role, just not an active one.
 
 .. figure:: /comanage-files/registry_v5.2/orgStructure/Ruth_Spence_Group_Memberships_Expired.png
    :alt: Ruth Spence's Groups tab with her status shown as Expired: she is in CO:members:all and CO:COU:Faculty/Staff:members:all only
@@ -356,10 +392,14 @@ just not an active one. With no active role left, Ruth herself now shows as
 
 **Then, give her a Retirees role.** Select **Add a New Person Role** again:
 COU **Retirees**, Affiliation **Member**, Status **Active**. Save, and look at
-her **Groups** tab once more.
+her person record once more:
 
-Ruth is Active again. She's in both Retirees members groups, and in
-**Access-wiki** too, through the nesting you set up in step 3.
+- **Properties:** the status of her person record is **Active** again.
+- **Person Roles:** she has two roles, Faculty/Staff (Expired) and Retirees
+  (Active).
+- **Groups:** she's back in ``CO:members:active``, and she's in both Retirees
+  members groups. She's in **Access-wiki** too, through the nesting you set up
+  in step 3.
 
 .. figure:: /comanage-files/registry_v5.2/orgStructure/Ruth_Spence_Group_Memberships_Retirees.png
    :alt: Ruth Spence's Groups tab after the Retirees role: CO members groups, Faculty/Staff members:all, both Retirees members groups, and Access-wiki with a not-editable icon
@@ -388,8 +428,11 @@ Check your work
   standard group, Access-wiki.
 - ``CO:COU:Retirees:members:active`` has a nesting into Access-wiki (its
   **Group Nestings** tab).
-- Ruth has two roles: Faculty/Staff (Expired) and Retirees (Active).
+- Ruth's person record has a status of Active, and two roles: Faculty/Staff
+  (Expired) and Retirees (Active).
 - Ruth's **Groups** tab lists Access-wiki, marked as not editable.
+- In **Structure > Groups**, open Access-wiki. Its **Group Members** tab lists
+  Ruth, with a **Membership Source** of ``CO:COU:Retirees:members:active``.
 
 Troubleshoot
 ------------
@@ -413,14 +456,14 @@ Troubleshoot
 
 .. dropdown:: Ruth isn't in Access-wiki after getting the Retirees role
 
-   Check that the Retirees role's Status is Active (only active roles count
-   for ``members:active``) and that the nesting is on
+   Check that the Retirees role's Status is Active (only Active and Grace
+   Period roles count for ``members:active``) and that the nesting is on
    ``CO:COU:Retirees:members:active``, not on ``members:all``.
 
 .. dropdown:: Ruth is still in a Faculty/Staff group after her role expired
 
-   That's expected for ``members:all``, which includes every role in the
-   COU whatever its status. Only ``members:active`` drops her.
+   That's expected for ``members:all``, which includes roles with any status
+   except Archived. Only ``members:active`` drops her.
 
 What you learned
 ----------------

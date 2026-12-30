@@ -80,7 +80,7 @@ membership tool:
 
 - A **COU Administrator** for a parent COU is automatically a COU Administrator
   for all of that COU's child COUs.
-- A **CO Person with a Person Role** in a COU is not automatically a member of
+- A **Person with a Person Role** in a COU is not automatically a member of
   any parent or child COU. Cross-COU membership must be established by creating
   an additional Person Role, or by using Group Nestings to cascade access.
 
