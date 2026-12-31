@@ -51,6 +51,8 @@ autosectionlabel_prefix_document = True
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+# step-bar.js adds the pinned list of steps to lessons and recipes.
+html_js_files = [('step-bar.js', {'defer': 'defer'})]
 
 html_theme_options = {
     'logo_only': False,
