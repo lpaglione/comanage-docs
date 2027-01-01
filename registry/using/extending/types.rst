@@ -64,7 +64,7 @@ Default Types** action, which applies to all available attribute types.
 3. Managing Types
 -----------------
 
-Types are managed via **CO Settings > Types** (or via the Identifier Type,
+Types are managed via **Configuration > Types** (or via the Identifier Type,
 Email Address Type, etc. sub-menus, depending on your navigation).
 
 When creating or editing a Type:
@@ -79,11 +79,36 @@ When creating or editing a Type:
   Suspended Type will not appear as an option for new values, but existing
   records that already use it are not affected.
 
-Types can only be deleted if they have never been used. If a record using a
-Type is subsequently deleted, the Type is still considered "in use" due to
-Registry's changelog behavior, so it still cannot be deleted. Suspend a Type
-rather than trying to delete it if it should no longer be available for new
-assignments.
+Deleting or Suspending a Type
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A Type can be deleted only if it has never been used. Once any record has used
+it, even once, Registry won't delete it, and shows a message that the Type "is
+in use and cannot be deleted".
+
+**Why deleting the records doesn't help.** Registry keeps a history of its
+records, including deleted ones, so that past changes can be traced. Those
+deleted records still refer to their Type. If the Type were removed, the
+history would no longer say what kind of value each one was. Registry therefore
+counts deleted records as "in use" too.
+
+For example, suppose you create an Identifier Type called "test", and an
+Identifier Assignment uses it to give two people an identifier. Deleting the
+assignment doesn't remove the identifiers it already created. Deleting those
+identifiers as well still leaves them in the history, so the Type can't be
+deleted.
+
+**Suspend the Type instead.** To stop a Type from being used for anything new:
+
+#. Open **Configuration > Types**, and open the Type.
+#. Change **Status** to **Suspended**, and save.
+
+The Type stays in the Types list, but it isn't offered as an option for new
+values. Records that already use it keep it. To use the Type again, change its
+Status back to **Active**.
+
+A Type that is set as a default in the CO Settings can't be deleted either,
+even if no record has used it. Choose a different default first.
 
 4. Type-Specific Options
 ------------------------

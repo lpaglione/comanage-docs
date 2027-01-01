@@ -13,6 +13,7 @@ Lessons
 #. :ref:`gs-first-co`
 #. :ref:`gs-source-hr-file`
 #. :ref:`gs-structure-enterprise`
+#. :ref:`gs-identifier-assignment`
 
 .. note::
 

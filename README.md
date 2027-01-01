@@ -59,7 +59,7 @@ Commit the updated submodule pointer afterwards.
 ## Branches
 
 - `main` is what's published as `latest` on Read the Docs.
-- Feature branches (such as `Getting-Started-Guide`) hold work in progress and are merged into `main` when ready.
+- `working` holds work in progress and is merged into `main` when ready.
 
 ## Support
 

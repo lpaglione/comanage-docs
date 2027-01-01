@@ -28,7 +28,6 @@ templates_path = ['_templates']
 # Docs). To publish a lesson, delete its line here and add it to its module's
 # toctree.
 UNVERIFIED = [
-    'getting-started/connections/identifier-assignment.rst',
     'getting-started/lifecycle/enroll-invite-member.rst',
     'getting-started/lifecycle/enroll-self-signup.rst',
     'getting-started/connections/provision-file.rst',
@@ -51,6 +50,8 @@ autosectionlabel_prefix_document = True
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+# step-bar.js adds the pinned list of steps to lessons and recipes.
+html_js_files = [('step-bar.js', {'defer': 'defer'})]
 
 html_theme_options = {
     'logo_only': False,

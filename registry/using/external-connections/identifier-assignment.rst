@@ -85,21 +85,14 @@ Identifier Assignments are managed via **Configuration > Identifier Assignments*
 
 Identifier Assignment is triggered at several points in Registry's workflow:
 
-**During an Enrollment Flow**
-   The Identifier Assignment Enroller Plugin can be added to an Enrollment Flow
-   to assign identifiers as part of the enrollment process.
+**When an enrollment finishes**
+   Registry runs Identifier Assignment automatically when it finalizes a
+   petition. You don't need to add a step to the Enrollment Flow.
 
-   .. note::
-
-      Integration with Enrollment Flows is not yet implemented.
-
-**Via a Pipeline**
-   Identifier Assignment can run as part of a Pipeline sync, assigning
-   identifiers when records are imported from External Identity Sources.
-
-   .. note::
-
-      Pipeline integration is not yet implemented.
+**When a Pipeline runs**
+   Registry runs Identifier Assignment automatically when a Pipeline syncs a
+   record from an External Identity Source, whether the person is new or
+   already in Registry.
 
 **Manually**
    An administrator can trigger assignment on demand by clicking **Assign
