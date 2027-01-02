@@ -9,11 +9,12 @@ in the order that builds most naturally for this use case.
 Lessons
 -------
 
-#. :ref:`gs-before-you-begin`
+0. :ref:`gs-before-you-begin`
 #. :ref:`gs-first-co`
 #. :ref:`gs-source-hr-file`
 #. :ref:`gs-structure-enterprise`
 #. :ref:`gs-identifier-assignment`
+#. :ref:`gs-enroll-invite-member`
 
 .. note::
 
